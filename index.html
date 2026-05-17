@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Complaint</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Animations -->
+    <div class="background-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-panel-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>ComplainDesk</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Register</a>
+                <a href="complaints.html" class="nav-link">View Complaints</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container page-content">
+        <header>
+            <h1>Complaint Registration</h1>
+            <p>Please fill out the form below to register your complaint.</p>
+        </header>
+
+        <section class="form-section glass-panel">
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" required placeholder="New York">
+                </div>
+
+                <div class="form-group">
+                    <label>Sex</label>
+                    <div class="radio-group">
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="Male" required>
+                            <span class="checkmark"></span>
+                            Male
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="Female">
+                            <span class="checkmark"></span>
+                            Female
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="Other">
+                            <span class="checkmark"></span>
+                            Other
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}" placeholder="1234567890">
+                </div>
+
+                <div class="form-group">
+                    <label for="complain">Complaint Details</label>
+                    <textarea id="complain" name="complain" rows="4" required
+                        placeholder="Please describe your issue in detail..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>Submit Complaint</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- AI Question Modal -->
+        <div id="aiModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content glass-panel">
+                <div id="aiLoading" class="ai-loading">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing your complaint...</p>
+                </div>
+                <div id="aiInteraction" style="display: none;">
+                    <h3>Follow-up Question</h3>
+                    <p id="aiQuestionText" class="ai-question-text"></p>
+                    <div class="form-group">
+                        <label for="aiAnswer">Your Answer</label>
+                        <textarea id="aiAnswer" rows="3" required
+                            placeholder="Please provide more details..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="finalSubmitBtn" class="submit-btn">
+                            <span>Confirm & Submit</span>
+                        </button>
+                        <button type="button" id="cancelAiBtn" class="cancel-btn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer glass-panel-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 ComplainDesk. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
